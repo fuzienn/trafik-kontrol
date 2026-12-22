@@ -1,0 +1,28 @@
+# Ağa özgü tanımlar. Başka bir ağ kullanmak için bu dosya ile
+# sumo/network altındaki ağ dosyasını değiştirmek yeterlidir.
+
+net_file: sumo/network/izmit.net.xml
+plans_file: sumo/network/plans.add.xml
+
+intersections:
+  K1:
+    name: Batı Kavşağı
+    tls_id: "cluster_12545967414_1295374282_1295466141_2363062450_#1more"
+    main_edges: ["114331720#3"]
+    side_edges: ["200976601#0"]
+  K2:
+    name: Cevdet Dengel Hoca Kavşağı
+    tls_id: "GS_cluster_2361311906_2361311907"
+    main_edges: ["114331720#0", "227656401#1"]
+    side_edges: ["114331711#0"]
+  K3:
+    name: Alemdar Kavşağı
+    tls_id: "GS_cluster_4883607431_8149761648"
+    main_edges: ["227656439#1", "227656401#4"]
+    side_edges: ["496684848#1"]
+
+# Yeşil süreler (sn). Sarı süreler ağdan alınır; üç planın çevrim süresi eşittir.
+signal_plans:
+  balanced:      {main_green: 39, side_green: 39}
+  main_priority: {main_green: 54, side_green: 24}
+  side_priority: {main_green: 24, side_green: 54}

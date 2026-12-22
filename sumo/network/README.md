@@ -5,6 +5,7 @@
 - **Kaynak:** © OpenStreetMap katkıcıları (ODbL). `izmit.osm.gz`, OSM API'sinden
   22 Aralık 2026'da `29.9185,40.7595,29.9385,40.7655` alanı için alındı.
 - **Üretim:** `build_network.sh` → `izmit.net.xml`
+- **Sinyal planları:** `config/network.yaml` → `python sumo/network/build_plans.py` → `plans.add.xml`
 
 | Kavşak | Konum (enlem, boylam) | Yan yol |
 |---|---|---|
