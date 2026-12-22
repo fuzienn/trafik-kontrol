@@ -14,3 +14,5 @@ RUN pip install --no-cache-dir \
       clickhouse-connect==1.14.0
 
 ENV SUMO_HOME=/usr/local/lib/python3.12/site-packages/sumo
+
+RUN pip install --no-cache-dir pyyaml==6.0.2
