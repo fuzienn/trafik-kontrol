@@ -1,0 +1,33 @@
+# Trafik senaryoları. Zamanlar saniye, talepler araç/saat cinsindendir.
+# Talep sentetiktir; aynı (senaryo, seed) çifti her zaman aynı araçları üretir.
+
+demand_end: 1200
+
+flows:
+  ana_bati:   {from: "227656432#0", to: "185519872"}      # doğudan batıya, K3-K2-K1
+  ana_dogu:   {from: "200976664#1", to: "227656401#10"}   # batıdan doğuya, K1-K2-K3
+  alemdar:    {from: "227606973#5", to: "185519872"}      # K3 yan yolundan batıya
+  cevdet:     {from: "200976642#2", to: "227656401#10"}   # K2 yan yolundan doğuya
+
+base_demand: {ana_bati: 600, ana_dogu: 400, alemdar: 200, cevdet: 150}
+
+scenarios:
+  normal:
+    description: Dengeli, düşük-orta talep
+
+  demand_surge:
+    description: Doğudan batıya ani talep artışı
+    surges:
+      - {flow: ana_bati, begin: 300, end: 900, veh_per_hour: 1400}
+
+  lane_closure:
+    description: K2 girişinde bir şeridin geçici kapanması
+    base_demand: {ana_bati: 750}
+    closures:
+      - {lane: "114331720#0_1", begin: 300, end: 900}
+
+  side_surge:
+    description: Yan yollardan (Alemdar ve Cevdet Dengel Hoca) yüksek katılım
+    surges:
+      - {flow: alemdar, begin: 300, end: 900, veh_per_hour: 900}
+      - {flow: cevdet, begin: 300, end: 900, veh_per_hour: 900}
