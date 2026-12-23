@@ -66,6 +66,28 @@ services:
       timeout: 5s
       retries: 20
 
+  # Simülasyonu çalıştırır; süre bitince kapanır
+  sumo-bridge:
+    build: docker/sumo
+    init: true
+    command: ["python", "-u", "services/sumo_bridge/main.py"]
+    working_dir: /app
+    env_file: .env
+    environment:
+      SCENARIO: ${SCENARIO}
+      CONTROL_MODE: ${CONTROL_MODE}
+      SEED: ${SEED}
+      RUN_ID: ${RUN_ID:-}
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - .:/app:ro
+      - ./results:/app/results
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      clickhouse:
+        condition: service_healthy
+
   grafana:
     image: grafana/grafana:11.6.0
     depends_on:
