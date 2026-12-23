@@ -66,6 +66,33 @@ services:
       timeout: 5s
       retries: 20
 
+  spark:
+    build: docker/spark
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - ${SPARK_MASTER}
+      - --conf
+      - spark.sql.shuffle.partitions=${SPARK_SHUFFLE_PARTITIONS}
+      - --conf
+      - spark.sql.session.timeZone=UTC
+      - /app/spark/jobs/traffic_metrics.py
+    env_file: .env
+    volumes:
+      - ./spark/jobs:/app/spark/jobs:ro
+      - ./config:/app/config:ro
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      clickhouse:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    restart: on-failure
+
   # Simülasyonu çalıştırır; süre bitince kapanır
   sumo-bridge:
     build: docker/sumo
@@ -86,6 +113,9 @@ services:
       kafka-init:
         condition: service_completed_successfully
       clickhouse:
+        condition: service_healthy
+      # Akış hazır olmadan simülasyon başlamaz
+      spark:
         condition: service_healthy
 
   grafana:

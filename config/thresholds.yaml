@@ -1,26 +1,26 @@
 # Eşik tabanlı adaptif kontrol kuralları.
 # Spark yoğunluk seviyesini hesaplar, karar servisi bu kurallara göre plan seçer.
+# Eşikler, deneylerde kullanılmayan tohumlarla (11, 12, 13) yapılan ön koşularda seçildi.
 
 density_levels:
-  # Doluluk (occupancy, %) ve ortalama kuyruk (araç) birlikte değerlendirilir.
+  # Doluluk (occupancy, %) ve ortalama kuyruk (araç) birlikte değerlendirilir;
+  # iki göstergeden biri sınırı aşarsa bir üst seviyeye geçilir.
   low:
-    max_occupancy: 20
-    max_queue: 4
+    max_occupancy: 12
+    max_queue: 2
   medium:
-    max_occupancy: 45
-    max_queue: 10
+    max_occupancy: 40
+    max_queue: 8
   # bunların üstü: high
 
 hysteresis:
-  # "high" seviyesine giriş ve çıkış farklı eşiklerle yapılır (salınımı önler).
-  enter_high_occupancy: 45
-  exit_high_occupancy: 30
-  enter_high_queue: 10
-  exit_high_queue: 6
+  # Yoğun duruma giriş "high" sınırından, çıkış daha düşük eşikten yapılır (salınımı önler).
+  exit_high_occupancy: 12
+  exit_high_queue: 2
 
 control:
-  consecutive_windows: 3        # ardışık kaç pencere "high" olursa plan değişir
-  min_control_interval_s: 60    # iki plan değişikliği arası en az süre
+  consecutive_windows: 3          # aynı karar ardışık kaç pencerede sürerse plan değişir
+  min_control_interval_s: 120     # aynı kavşakta iki plan değişikliği arası en az süre (simülasyon sn)
   default_plan: balanced
   plans:
     - balanced       # dengeli

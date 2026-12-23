@@ -10,6 +10,6 @@ RUN cd /opt/spark/jars && M=https://repo1.maven.org/maven2 && \
     curl -fsSLO $M/org/apache/commons/commons-pool2/2.11.1/commons-pool2-2.11.1.jar
 
 # İmajdaki Python 3.8 ile uyumlu son sürümlerden biri
-RUN pip3 install --no-cache-dir "clickhouse-connect==0.7.19"
+RUN pip3 install --no-cache-dir "clickhouse-connect==0.7.19" "pyyaml==6.0.1"
 
 USER spark
