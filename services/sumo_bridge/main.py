@@ -81,7 +81,13 @@ class Bridge:
         self.scenarios = yaml.safe_load((ROOT / "config" / "scenarios.yaml").read_text(encoding="utf-8"))
         control = yaml.safe_load(Path(env("THRESHOLDS_FILE")).read_text(encoding="utf-8"))["control"]
         self.plans = set(control["plans"])
-        self.plan = {k: control["default_plan"] for k in self.net["intersections"]}
+        initial = control["default_plan"]
+        if self.mode == "fixed":
+            initial = os.environ.get("FIXED_PLAN") or initial
+        if initial not in self.plans:
+            sys.exit(f"Bilinmeyen plan: {initial}")
+        self.initial_plan = initial
+        self.plan = {k: initial for k in self.net["intersections"]}
 
         self.raw_topic = env("TOPIC_RAW")
         self.producer = Producer({"bootstrap.servers": env("KAFKA_BOOTSTRAP"), "linger.ms": 5})
@@ -184,7 +190,7 @@ class Bridge:
         if behind > self.duration * 0.05:
             log.warning("%d adım gerçek zamanın gerisinde kaldı; SIM_SPEED düşürülebilir", behind)
         result = {"run_id": self.run_id, "scenario": self.scenario, "control_mode": self.mode,
-                  "seed": self.seed, "duration": self.duration,
+                  "seed": self.seed, "initial_plan": self.initial_plan, "duration": self.duration,
                   "mean_queue": round(self.queue_sum / self.duration, 3),
                   "steps_behind": behind, "failed_deliveries": self.failed_deliveries,
                   **summary.from_tripinfo(self.out / "tripinfo.xml")}

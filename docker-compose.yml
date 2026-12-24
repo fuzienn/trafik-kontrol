@@ -126,6 +126,7 @@ services:
       CONTROL_MODE: ${CONTROL_MODE}
       SEED: ${SEED}
       RUN_ID: ${RUN_ID:-}
+      FIXED_PLAN: ${FIXED_PLAN:-}
       PYTHONDONTWRITEBYTECODE: "1"
     volumes:
       - .:/app:ro
@@ -140,6 +141,18 @@ services:
         condition: service_healthy
       decision:
         condition: service_healthy
+
+  # Yalnızca deney sonuçlarını işlemek için; "docker compose up" ile başlamaz
+  analysis:
+    build: docker/analysis
+    profiles: ["tools"]
+    working_dir: /app
+    env_file: .env
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - .:/app:ro
+      - ./results:/app/results
 
   grafana:
     build: docker/grafana
