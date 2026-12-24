@@ -1,0 +1,6 @@
+scenario,changes,p50_ms,p95_ms,max_ms,produce_to_spark_ms,spark_to_decision_ms,decision_to_sumo_ms
+normal,34,3996.0,3999.0,4001.0,3322.0,119.1,321.3
+demand_surge,26,3497.0,3500.0,3501.0,3301.8,116.3,78.8
+lane_closure,40,3997.0,4000.0,4001.0,3377.0,116.7,353.4
+side_surge,45,3498.0,3999.0,4002.0,3314.0,120.2,272.8
+all,145,3499.0,3999.0,4002.0,3331.1,118.3,271.6

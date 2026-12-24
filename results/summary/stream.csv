@@ -1,0 +1,8 @@
+measure,value
+Koşu / kavşak serisi,36 / 108
+İşlenen kayıt,193.887
+Ortalama akış (kayıt/sn),107.6
+"Spark işleme hızı, ortalama (kayıt/sn)",509
+"Mikro grup süresi, ortalama / %95 (ms)",215 / 249
+Veri sürekliliği (gelen / beklenen kayıt),%100.00
+Eksik pencere,0
