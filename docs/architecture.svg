@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1d2733">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#45525f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#c2570c"/></marker>
+  </defs>
+  <rect width="1200" height="640" fill="#fff"/>
+  <g stroke-width="1.5">
+    <rect x="30" y="265" width="170" height="90" rx="8" fill="#e6f4ec" stroke="#3b8a5d"/>
+    <rect x="280" y="265" width="250" height="90" rx="8" fill="#e6f4ec" stroke="#3b8a5d"/>
+    <rect x="590" y="265" width="240" height="90" rx="8" fill="#e9ecfb" stroke="#5666c4"/>
+    <rect x="910" y="265" width="250" height="90" rx="8" fill="#fdeee2" stroke="#c2570c"/>
+    <rect x="590" y="70" width="240" height="90" rx="8" fill="#e9ecfb" stroke="#5666c4"/>
+    <rect x="910" y="30" width="250" height="75" rx="8" fill="#e9ecfb" stroke="#5666c4"/>
+    <rect x="910" y="125" width="250" height="75" rx="8" fill="#f1f2f4" stroke="#7b8794"/>
+    <rect x="280" y="430" width="880" height="170" rx="8" fill="#f7f8fd" stroke="#5666c4" stroke-dasharray="6 4"/>
+    <rect x="430" y="455" width="230" height="44" rx="22" fill="#fff" stroke="#5666c4"/>
+    <rect x="770" y="455" width="230" height="44" rx="22" fill="#fff" stroke="#5666c4"/>
+    <rect x="310" y="535" width="820" height="44" rx="22" fill="#fff" stroke="#c2570c"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-weight="700" font-size="17">
+      <text x="115" y="303">OpenStreetMap</text><text x="405" y="298">sumo-bridge</text>
+      <text x="710" y="298">spark</text><text x="1035" y="298">decision</text>
+      <text x="710" y="108">ClickHouse</text><text x="1035" y="62">Grafana</text><text x="1035" y="157">Deney analizi</text>
+    </g>
+    <g fill="#45525f" font-size="14">
+      <text x="115" y="327">İzmit yol ağı</text><text x="405" y="321">SUMO + TraCI</text><text x="405" y="341">veri üretir, planı uygular</text>
+      <text x="710" y="321">Structured Streaming</text><text x="710" y="341">10 sn pencere, yoğunluk seviyesi</text>
+      <text x="1035" y="321">eşik kuralları, hysteresis</text><text x="1035" y="341">plan seçimi</text>
+      <text x="710" y="131">zaman serisi depolama</text><text x="1035" y="84">canlı dashboard</text><text x="1035" y="179">tablo ve grafikler</text>
+    </g>
+    <text x="545" y="482">traffic.raw</text><text x="885" y="482">traffic.metrics</text><text x="720" y="562">traffic.control</text>
+  </g>
+  <text x="284" y="622" font-weight="700" fill="#5666c4">Apache Kafka</text>
+  <g fill="none" stroke="#45525f" stroke-width="2">
+    <path d="M200 310H276" marker-end="url(#a)"/>
+    <path d="M480 355V451" marker-end="url(#a)"/><path d="M630 455V359" marker-end="url(#a)"/>
+    <path d="M800 355V451" marker-end="url(#a)"/><path d="M960 455V359" marker-end="url(#a)"/>
+    <path d="M710 265V164" marker-end="url(#a)"/><path d="M405 265V115H586" marker-end="url(#a)"/>
+    <path d="M830 100H870V67H906" marker-end="url(#a)"/><path d="M870 100V162H906" marker-end="url(#a)"/>
+  </g>
+  <g fill="none" stroke="#c2570c" stroke-width="2.5">
+    <path d="M1090 355V531" marker-end="url(#r)"/><path d="M345 535V359" marker-end="url(#r)"/>
+  </g>
+  <g font-size="13" fill="#45525f">
+    <text x="205" y="300">netconvert</text><text x="488" y="395">kavşak verisi</text><text x="488" y="412">(her sim. sn)</text>
+    <text x="812" y="395">göstergeler</text><text x="720" y="220">göstergeler, akış istatistiği</text>
+    <text x="415" y="105">plan değişikliği, gecikme</text>
+  </g>
+  <g font-size="13" fill="#c2570c"><text x="1100" y="400">karar</text><text x="292" y="395" text-anchor="start">plan</text></g>
+</svg>
