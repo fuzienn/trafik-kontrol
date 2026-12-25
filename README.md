@@ -6,6 +6,8 @@ Makine öğrenmesi kullanılmaz; kararlar ölçülebilir göstergelere ve açık
 
 ![Mimari](docs/architecture.svg)
 
+Proje raporu: [`docs/rapor.pdf`](docs/rapor.pdf)
+
 ## Hızlı başlangıç
 
 Gerekenler: Docker Desktop (veya Docker Engine + Compose v2), en az 6 GB boş RAM. İlk kurulumda
